@@ -1,0 +1,6 @@
+{"message_id": "s-1", "channel": "web", "name": "Asha Test", "contact": "asha.test@example.com", "message": "Can I book a check-up next week?"}
+{"message_id": "s-2", "channel": "whatsapp", "name": "Ravi Example", "contact": "+91 90000 00001", "message": "How much does teeth whitening cost?"}
+{"message_id": "s-3", "channel": "phone", "name": "Mina Sample", "contact": "mina.sample@example.org", "message": "Severe pain and swelling since last night"}
+{"message_id": "s-4", "channel": "email", "name": "Omar Demo", "contact": "omar.demo@example.net", "message": "Do you have parking nearby?"}
+{"message_id": "s-1", "channel": "web", "name": "Asha Test", "contact": "asha.test@example.com", "message": "Can I book a check-up next week?"}
+{"name": "No Contact", "message": "This one is invalid on purpose"}

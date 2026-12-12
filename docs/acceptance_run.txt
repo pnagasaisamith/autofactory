@@ -1,0 +1,21 @@
+[06:19:58] temp data dir: factory-accept-bujuxmjt  port: 61991  (lease 3s, simulated 5s of work per stage)
+[06:20:00] server 1 started
+[06:20:00] PASS  idea accepted, project record created: prj_ada4316f9f
+[06:20:00] PASS  job job_3d20f19ca1b8 is RUNNING (attempt 1), visible via the status API
+[06:20:00] PASS  event log shows the start (3 events so far)
+[06:20:00] server 1 KILLED mid-job (hard kill, no shutdown hooks)
+[06:20:00] PASS  on disk the job is still marked RUNNING attempt 1: orphaned, as a crash would leave it
+[06:20:00] PASS  project record is on disk
+[06:20:03] server 2 started on the same data directory
+[06:20:03] PASS  project and its intake survived the restart
+[06:20:03] PASS  all pre-restart events are still in the log
+[06:20:23] PASS  recovery event logged: Recovered orphaned requirements job (attempt 1/3) -> QUEUED
+[06:20:23] PASS  requirements job re-ran as attempt 2 and SUCCEEDED
+[06:20:23] PASS  next stage (product brief) ran and SUCCEEDED
+[06:20:23] PASS  design stage is honestly BLOCKED (no template for a voice-agent idea), not faked
+[06:20:23] PASS  verified artifacts present: ['intake', 'requirements', 'research_prd']
+[06:20:23] PASS  intake artifact unchanged by the crash
+[06:20:23] PASS  requirements artifact is labelled heuristic and separates assumptions
+[06:20:23] PASS  no duplicates after recovery: 3 jobs (one per stage), 3 artifact rows
+[06:20:23] PASS  control-centre UI is served
+[06:20:27] ACCEPTANCE TEST PASSED

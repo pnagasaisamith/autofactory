@@ -1,0 +1,288 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="factory-token" content="__FACTORY_TOKEN__">
+<title>Automation Factory</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#1b1f24;--mute:#667085;--line:#e3e6ea;--accent:#2457d6;--ok:#16794c;--warn:#a15c00;--bad:#b42318;--grey:#98a2b3;--chip:#eef1f5}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--panel:#171b21;--ink:#e8ebef;--mute:#9aa4b2;--line:#272d35;--accent:#6c93ff;--ok:#4cc38a;--warn:#e0a03a;--bad:#ff7b72;--grey:#6b7686;--chip:#212730}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:16px;margin:0 auto 0 0}
+button{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:5px 10px;border-radius:6px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.danger{color:var(--bad);border-color:var(--bad)}
+main{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:16px;padding:16px;max-width:1300px;margin:auto}
+@media (max-width:820px){main{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:16px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:16px 16px 0;max-width:1300px;margin:auto}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--mute);font-size:12px}
+.stat.na b{font-size:13px;color:var(--grey);font-weight:500;padding:5px 0}
+label{display:block;margin:8px 0 3px;font-size:12px;color:var(--mute)}
+input,textarea,select{width:100%;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+textarea{min-height:58px;resize:vertical}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--chip);color:var(--mute)}
+.chip.SUCCEEDED,.chip.AWAITING_NEXT_STAGE{color:var(--ok)}
+.chip.RUNNING,.chip.QUEUED{color:var(--accent)}
+.chip.RETRY_WAIT,.chip.NEEDS_INPUT,.chip.BLOCKED,.chip.PAUSED{color:var(--warn)}
+.chip.DEAD,.chip.FAILED,.chip.CANCELLED{color:var(--bad)}
+.chip.NOT_BUILT,.chip.PENDING{color:var(--grey)}.chip.MODULE{color:var(--accent)}
+.proj{padding:8px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.proj.sel{border-color:var(--accent)}
+.proj .t{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.stage{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.stage:first-child{border-top:0}
+.stage .n{width:170px}
+.stage.nb{opacity:.55}
+.mute{color:var(--mute);font-size:12px}
+.err{color:var(--bad);font-size:12px;word-break:break-word}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:360px;font-size:12px;white-space:pre-wrap;word-break:break-word}
+.log{font:12px ui-monospace,Consolas,monospace;max-height:260px;overflow:auto}
+.log div{padding:1px 0}.log .warning{color:var(--warn)}.log .error{color:var(--bad)}
+.banner{padding:8px 12px;border-radius:8px;margin-bottom:12px;border:1px solid var(--warn);color:var(--warn)}
+[hidden]{display:none !important}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+nav button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.view{padding:16px;max-width:1300px;margin:auto}.view[hidden]{display:none}
+table.t{width:100%;border-collapse:collapse}table.t td,table.t th{padding:6px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{color:var(--mute);font-size:12px;font-weight:600}
+.chip.APPROVED,.chip.PUBLISHED,.chip.WON,.chip.NOT_NEEDED{color:var(--ok)}.chip.READY_TO_PUBLISH,.chip.AWAITING_APPROVAL,.chip.SCHEDULED,.chip.PUBLISHING,.chip.NEW,.chip.QUALIFIED,.chip.CONTACTED,.chip.DISCOVERY,.chip.PROPOSAL,.chip.ESCALATED{color:var(--warn)}.chip.REJECTED,.chip.LOST{color:var(--bad)}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.kv div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}.kv b{display:block;font-size:17px}.kv span{color:var(--mute);font-size:12px}.kv .na b{color:var(--grey);font-weight:500;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Automation Factory <span class="mute" id="provider"></span></h1>
+  <span id="banner"></span>
+  <button id="btnPause"></button>
+  <button id="btnStop" class="danger"></button>
+</header>
+<nav id="nav"></nav>
+<div class="stats" id="stats"></div>
+<div class="view" id="v-approvals" hidden></div>
+<div class="view" id="v-content" hidden></div>
+<div class="view" id="v-leads" hidden></div>
+<div class="view" id="v-insights" hidden></div>
+<main id="v-projects">
+  <div>
+    <div class="card">
+      <h2>New idea</h2>
+      <form id="form" method="post" action="javascript:void(0)" onsubmit="return false">
+        <label>Idea * (a rough sentence is fine)</label><textarea name="idea" required minlength="5"></textarea>
+        <label>Problem (who has it?)</label><textarea name="problem"></textarea>
+        <label>Proposed solution</label><textarea name="solution"></textarea>
+        <label>Title (optional)</label><input name="title" maxlength="120">
+        <label>Target customer</label><input name="target_customer">
+        <label>Expected features (one per line)</label><textarea name="expected_features"></textarea>
+        <label>Preferred technology</label><input name="preferred_technology">
+        <label>Deployment environment</label><input name="deployment_environment">
+        <label>Business objective</label><input name="business_objective">
+        <div class="row">
+          <div class="grow"><label>Publishing preference</label>
+            <select name="publishing_preference"><option value="">(decide later)</option>
+              <option value="public_open_source">Public open source</option>
+              <option value="public_demo_paid_install">Public demo, paid install</option>
+              <option value="public_template_paid_custom">Public template, paid customization</option>
+              <option value="private_commercial">Private commercial</option>
+              <option value="private_client_specific">Private client-specific</option></select></div>
+          <div style="width:90px"><label>Priority 1-5</label><input name="priority" type="number" min="1" max="5" value="3"></div>
+        </div>
+        <p class="mute">Never paste passwords or API keys here. Secret-like text is redacted on receipt.</p>
+        <button class="primary" type="submit">Start project</button> <span class="err" id="formErr"></span>
+      </form>
+    </div>
+    <div class="card"><h2>Projects</h2><div id="projects"></div></div>
+  </div>
+  <div id="detail"><div class="card mute">Select a project to see stages, artifacts and logs.</div></div>
+</main>
+<script>
+const TOKEN = document.querySelector('meta[name=factory-token]').content;
+let selected = null, viewer = null, lastOverview = null;
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+const chip = s => el('span', {class: 'chip ' + s}, s.replaceAll('_', ' '));
+async function api(path, opts = {}) {
+  const r = await fetch('/api' + path, {...opts, headers: {'X-Factory-Token': TOKEN, 'Content-Type': 'application/json'}});
+  if (!r.ok) { let m = r.statusText; try { const j = await r.json(); m = typeof j.detail === 'string' ? j.detail : JSON.stringify(j.detail); } catch {} throw new Error(m); }
+  return r.json();
+}
+const post = (p, body) => api(p, {method: 'POST', body: body ? JSON.stringify(body) : undefined});
+const when = ts => ts ? new Date(ts * 1000).toLocaleTimeString() : '';
+
+function renderOverview(o) {
+  lastOverview = o;
+  document.getElementById('provider').textContent = 'Â· LLM: ' + o.cost.llm_provider + (o.cost.llm_provider === 'heuristic' ? ' (offline, rule-based)' : '');
+  const p = o.projects, s = document.getElementById('stats');
+  s.replaceChildren(
+    stat(p.total, 'projects'), stat(p.in_progress, 'in progress'), stat(p.completed_built_stages, 'finished all built stages'),
+    stat(p.needs_input + p.blocked, 'need input / blocked'), stat(o.failed_jobs, 'failed jobs'), stat('$' + o.cost.month_usd.toFixed(2), 'LLM spend this month'),
+    ...Object.entries(o.business).map(([k, v]) => stat(v, k.replaceAll('_', ' '))));
+  const c = o.controls;
+  const bp = document.getElementById('btnPause'), bs = document.getElementById('btnStop');
+  bp.textContent = c.global_paused ? 'Resume all' : 'Pause all';
+  bp.onclick = () => post('/control/' + (c.global_paused ? 'resume-all' : 'pause-all')).then(tick);
+  bs.textContent = c.emergency_stop ? 'Clear emergency stop' : 'Emergency stop';
+  bs.onclick = () => post('/control/' + (c.emergency_stop ? 'clear-emergency-stop' : 'emergency-stop')).then(tick);
+  document.getElementById('banner').replaceChildren(
+    c.emergency_stop ? el('span', {class: 'banner'}, 'EMERGENCY STOP: no work is running') : c.global_paused ? el('span', {class: 'banner'}, 'All work paused') : '');
+}
+function stat(v, label, na) { return el('div', {class: 'stat' + (na ? ' na' : '')}, el('b', {}, v), el('span', {}, label)); }
+
+function renderProjects(list) {
+  const box = document.getElementById('projects');
+  if (!list.length) { box.replaceChildren(el('div', {class: 'mute'}, 'No projects yet. Submit an idea above.')); return; }
+  box.replaceChildren(...list.map(p => el('div', {class: 'proj' + (p.id === selected ? ' sel' : ''), onclick: () => { selected = p.id; viewer = null; tick(); }},
+    el('div', {class: 't'}, p.title), el('div', {class: 'row'}, chip(p.status), p.paused ? chip('PAUSED') : null, el('span', {class: 'mute'}, p.id)))));
+}
+
+function renderDetail(p, events) {
+  const box = document.getElementById('detail');
+  const stages = p.stages.map(s => {
+    const j = s.job;
+    return el('div', {class: 'stage' + (s.built ? '' : ' nb')},
+      el('div', {class: 'n'}, s.title), chip(s.display_status),
+      el('div', {class: 'grow mute'}, s.display_status === 'MODULE' ? 'ongoing service: see the ' + ({social_publish: 'Content', lead_capture: 'Leads & revenue', conversion: 'Leads & revenue', analytics: 'Insights', improvement: 'Insights'}[s.name]) + ' tab' : s.built ? (j ? `attempt ${j.attempt}/${j.max_attempts}` : '') : `not built yet (phase ${s.phase})`,
+        j && j.last_error ? el('div', {class: 'err'}, j.last_error) : null,
+        j && j.blocked_reason ? el('div', {class: 'err'}, j.blocked_reason) : null),
+      j && (j.status === 'DEAD' || j.status === 'CANCELLED') ? el('button', {onclick: () => post(`/jobs/${j.id}/retry`).then(tick)}, 'Retry') : null,
+      j && ['QUEUED', 'RUNNING', 'BLOCKED'].includes(j.status) ? el('button', {onclick: () => post(`/jobs/${j.id}/cancel`).then(tick)}, 'Cancel') : null);
+  });
+  const questions = p.questions.filter(q => q.status === 'OPEN').map(q => {
+    const input = el('input', {placeholder: 'Your answer'});
+    return el('div', {class: 'card', style: 'border-color:var(--warn)'}, el('h2', {}, 'One question from the requirements agent'), el('p', {}, q.text),
+      el('div', {class: 'row'}, input, el('button', {class: 'primary', onclick: () => input.value.trim() && post(`/projects/${p.id}/answer`, {question_id: q.id, answer: input.value}).then(tick).catch(e => alert(e.message))}, 'Answer')));
+  });
+  const arts = p.artifacts.map(a => el('div', {class: 'row'}, el('b', {}, a.kind), el('span', {class: 'mute'}, `v${a.version} Â· ${a.proof_level} Â· sha256 ${a.sha256.slice(0, 10)}`),
+    el('button', {onclick: async () => { viewer = {title: a.kind, body: JSON.stringify(await api(`/projects/${p.id}/artifacts/${a.id}`), null, 2)}; tick(); }}, 'View')));
+  const idea = p.idea;
+  box.replaceChildren(
+    el('div', {class: 'card'}, el('div', {class: 'row'}, el('h2', {class: 'grow'}, p.title), chip(p.status), p.paused ? chip('PAUSED') : null,
+      el('button', {onclick: () => post(`/projects/${p.id}/${p.paused ? 'resume' : 'pause'}`).then(tick)}, p.paused ? 'Resume' : 'Pause'),
+      p.cancelled ? null : el('button', {class: 'danger', onclick: () => confirm('Cancel this project?') && post(`/projects/${p.id}/cancel`).then(tick)}, 'Cancel project')),
+      el('p', {}, idea.idea), el('div', {class: 'mute'}, `${p.id} Â· priority ${p.priority} Â· LLM cost $${p.cost_usd.toFixed(4)}`)),
+    ...questions,
+    el('div', {class: 'card'}, el('h2', {}, 'Pipeline'), ...stages),
+    el('div', {class: 'card'}, el('div', {class: 'row'}, el('h2', {class: 'grow'}, 'Artifacts'), p.artifacts.some(a => a.kind === 'documentation') ? el('button', {onclick: () => downloadPackage(p.id)}, 'Download verified package (.zip)') : null), ...(arts.length ? arts : [el('div', {class: 'mute'}, 'None yet')]),
+      viewer ? el('div', {}, el('div', {class: 'row'}, el('b', {}, viewer.title), el('button', {onclick: () => { viewer = null; tick(); }}, 'Close')), el('pre', {}, viewer.body)) : null),
+    el('div', {class: 'card'}, el('h2', {}, 'Activity log'), el('div', {class: 'log'}, ...events.slice().reverse().map(e => el('div', {class: e.level}, `${when(e.ts)} [${e.source}] ${e.message}`)))));
+}
+
+const VIEWS = [['projects', 'Projects'], ['approvals', 'Approvals'], ['content', 'Content'], ['leads', 'Leads & revenue'], ['insights', 'Insights & health']];
+let view = 'projects';
+function renderNav() {
+  document.getElementById('nav').replaceChildren(...VIEWS.map(([k, t]) => el('button', {class: k === view ? 'on' : '', onclick: () => { view = k; renderNav(); tick(); }}, t)));
+  for (const [k] of VIEWS) document.getElementById('v-' + k).hidden = k !== view;
+}
+const fmt = v => v === null || v === undefined ? 'unavailable' : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+const kv = obj => el('div', {class: 'kv'}, ...Object.entries(obj).map(([k, v]) => el('div', {class: v === null ? 'na' : ''}, el('b', {}, fmt(v)), el('span', {}, k.replaceAll('_', ' ')))));
+const act = (label, fn, cls) => el('button', {class: cls || '', onclick: async () => { try { await fn(); } catch (e) { alert(e.message); } tick(); }}, label);
+
+async function renderApprovals() {
+  const list = await api('/approvals?status=pending');
+  document.getElementById('v-approvals').replaceChildren(el('div', {class: 'card'}, el('h2', {}, 'Waiting for your decision'),
+    ...(list.length ? list.map(a => el('div', {class: 'stage'}, el('div', {class: 'grow'}, el('b', {}, a.title + ' Â· ' + a.action), el('div', {class: 'mute'}, a.summary)),
+      act('Approve', () => post(`/approvals/${a.id}/approve`), 'primary'), act('Reject', () => post(`/approvals/${a.id}/reject`), 'danger'))) : [el('div', {class: 'mute'}, 'Nothing is waiting.')])));
+}
+
+async function renderContent() {
+  const items = await api('/content');
+  const rows = items.map(i => el('tr', {}, el('td', {}, chip(i.status)), el('td', {}, i.title || i.id, el('div', {class: 'mute'}, i.id + ' Â· ' + i.platform)),
+    el('td', {}, i.scheduled_for ? new Date(i.scheduled_for * 1000).toLocaleString() : '', i.url ? el('div', {}, el('a', {href: i.url, target: '_blank', rel: 'noopener'}, 'post')) : null),
+    el('td', {class: 'err'}, i.last_error || ''),
+    el('td', {class: 'row'},
+      i.status === 'READY_TO_PUBLISH' ? act('Request approval', () => post(`/content/${i.id}/request-approval`)) : null,
+      i.status === 'APPROVED' || i.status === 'SCHEDULED' ? act('Scheduleâ€¦', () => { const v = prompt('Publish at (YYYY-MM-DD HH:MM, local time)'); if (v) return post(`/content/${i.id}/schedule`, {when: new Date(v.replace(' ', 'T')).getTime() / 1000}); }) : null,
+      i.status === 'SCHEDULED' ? act('Unschedule', () => post(`/content/${i.id}/unschedule`)) : null,
+      i.status === 'FAILED' ? act('Retry publishing', () => post(`/content/${i.id}/retry`)) : null,
+      !['PUBLISHING', 'PUBLISHED'].includes(i.status) ? act('Edit caption', () => { const v = prompt('Caption', i.caption); if (v) return post(`/content/${i.id}/caption`, {caption: v}); }) : null,
+      i.status === 'PUBLISHED' ? act('Collect metrics', async () => alert(JSON.stringify(await post(`/content/${i.id}/collect-metrics`), null, 2))) : null)));
+  document.getElementById('v-content').replaceChildren(el('div', {class: 'card'}, el('div', {class: 'row'}, el('h2', {class: 'grow'}, 'Content queue'),
+    act('Plan calendar (3 per week)', async () => { const r = await post('/content/plan?per_week=3'); alert(r.length + ' item(s) scheduled into default slots'); }), act('Run due now', () => post('/content/run-due'))),
+    el('p', {class: 'mute'}, 'Stock-voice reels are labelled as such. Without Instagram credentials and a public video URL an item stays READY_TO_PUBLISH. Slots are defaults, not data-driven.'),
+    items.length ? el('table', {class: 't'}, el('tr', {}, ...['Status', 'Item', 'Schedule / link', 'Problem', 'Actions'].map(h => el('th', {}, h))), ...rows) : el('div', {class: 'mute'}, 'No content yet. A reel is queued when a project passes QC.')));
+}
+
+async function renderLeads() {
+  const [leads, rev] = await Promise.all([api('/leads'), api('/revenue')]);
+  const form = el('form', {onsubmit: 'return false'}, el('div', {class: 'row'},
+    ...['name', 'contact', 'problem'].map(n => el('input', {name: n, placeholder: n + (n === 'contact' ? ' (email or phone)' : ''), style: 'flex:1;min-width:140px'})),
+    el('label', {style: 'margin:0'}, el('input', {type: 'checkbox', name: 'consent', style: 'width:auto'}), ' consent to be contacted'), el('button', {class: 'primary', type: 'submit'}, 'Add lead')));
+  form.addEventListener('submit', async ev => { const f = new FormData(ev.target); try { await post('/leads', {name: f.get('name'), contact: f.get('contact'), problem: f.get('problem') || '', consent: f.get('consent') === 'on'}); } catch (e) { alert(e.message); } tick(); });
+  const NEXT = {NEW: 'QUALIFIED', QUALIFIED: 'CONTACTED', CONTACTED: 'DISCOVERY', DISCOVERY: 'PROPOSAL', PROPOSAL: 'WON'};
+  const rows = leads.map(l => el('tr', {}, el('td', {}, chip(l.stage)), el('td', {}, l.name, el('div', {class: 'mute'}, (l.business || '') + ' ' + l.source + (l.campaign_ref ? ' Â· ' + l.campaign_ref : ''))), el('td', {}, l.problem || ''),
+    el('td', {class: 'row'}, act('Assist', async () => { const a = await api(`/leads/${l.id}/assist`); alert(a.summary + '\n\nNext: ' + a.next_action + '\n\n' + a.status + '\n\n' + a.draft_reply); }),
+      NEXT[l.stage] ? act('â†’ ' + NEXT[l.stage], () => post(`/leads/${l.id}/stage/${NEXT[l.stage]}`)) : null,
+      !['WON', 'LOST'].includes(l.stage) ? act('Lost', () => post(`/leads/${l.id}/stage/LOST`), 'danger') : null,
+      l.stage === 'DISCOVERY' || l.stage === 'PROPOSAL' ? act('Draft proposal', async () => alert(JSON.stringify((await post(`/leads/${l.id}/proposal`)).scope, null, 2))) : null,
+      l.stage === 'WON' ? act('Record moneyâ€¦', async () => { const k = prompt('booked, collected, cost or support_cost?'); const a = parseInt(prompt('Amount in whole rupees'), 10); if (k && a) await post('/money', {kind: k, amount_inr: a, lead_id: l.id}); }) : null)));
+  document.getElementById('v-leads').replaceChildren(
+    el('div', {class: 'card'}, el('h2', {}, 'Revenue (rupees)'), kv({booked: rev.booked_inr, collected: rev.collected_inr, outstanding: rev.outstanding_inr, costs: rev.costs_inr, net_cash: rev.net_cash_inr,
+      pipeline_value_ESTIMATE_not_revenue: rev.pipeline_value_inr_ESTIMATE_not_revenue, qualified_enquiries: rev.qualified_enquiries, conversion_won_over_qualified: rev.conversion_won_over_qualified}),
+      el('p', {class: 'mute'}, 'Booked, collected and pipeline are separate. Drafts are never sent; you send messages and set prices. Proposal pricing and approval: use the API (/api/proposals/{id}/price, /approve, /mark-sent).')),
+    el('div', {class: 'card'}, el('h2', {}, 'Add a lead'), form),
+    el('div', {class: 'card'}, el('h2', {}, 'Leads'), leads.length ? el('table', {class: 't'}, el('tr', {}, ...['Stage', 'Lead', 'Problem', 'Actions'].map(h => el('th', {}, h))), ...rows) : el('div', {class: 'mute'}, 'No leads yet.')));
+}
+
+async function renderInsights() {
+  const [h, a] = await Promise.all([api('/health/detail'), api('/analytics')]);
+  document.getElementById('v-insights').replaceChildren(
+    el('div', {class: 'card'}, el('div', {class: 'row'}, el('h2', {class: 'grow'}, 'Health'), act('Back up database now', async () => alert('Backup written: ' + (await post('/backup')).file))),
+      h.flags.length ? el('div', {class: 'banner'}, h.flags.join(' Â· ')) : el('div', {class: 'mute'}, 'No problems detected.'),
+      kv({database_ok: h.ok, queue_wait_seconds: h.queue_wait_seconds, expired_leases: h.expired_leases, disk_free_mb: h.disk_free_mb, last_backup_age_hours: h.last_backup_age_hours, worker_threads: h.worker_threads})),
+    el('div', {class: 'card'}, el('h2', {}, 'Build and delivery (observed)'), kv(Object.fromEntries(Object.entries(a.technical).filter(([k, v]) => typeof v !== 'object' || v === null)))),
+    el('div', {class: 'card'}, el('h2', {}, 'Content (observed)'), kv(a.content)),
+    el('div', {class: 'card'}, el('h2', {}, 'Suggestions (proposals only, nothing is applied)'), ...a.suggestions.map(s => el('div', {class: 'stage'}, chip('PENDING'), el('div', {class: 'grow'}, el('b', {}, s.kind), el('div', {class: 'mute'}, s.evidence), el('div', {}, s.proposal)))),
+      el('p', {class: 'mute'}, a.note)));
+}
+
+async function downloadPackage(id) {
+  const r = await fetch(`/api/projects/${id}/package`, {headers: {'X-Factory-Token': TOKEN}});
+  if (!r.ok) return alert('No verified package yet');
+  const a = el('a', {href: URL.createObjectURL(await r.blob()), download: 'package.zip'}); a.click();
+}
+
+async function tick() {
+  try {
+    const o = await api('/overview');
+    renderOverview(o);
+    if (view === 'projects') {
+      const list = await api('/projects'); renderProjects(list);
+      if (selected) { const [p, ev] = await Promise.all([api('/projects/' + selected), api(`/projects/${selected}/events`)]); renderDetail(p, ev); }
+    } else if (view === 'approvals') await renderApprovals();
+    else if (view === 'content') await renderContent();
+    else if (view === 'leads') { if (!document.activeElement || !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) await renderLeads(); }
+    else await renderInsights();
+  } catch (e) { document.getElementById('banner').replaceChildren(el('span', {class: 'banner'}, 'Connection problem: ' + e.message)); }
+}
+renderNav();
+
+document.getElementById('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = Object.fromEntries(new FormData(ev.target).entries());
+  const body = {idea: f.idea, priority: Number(f.priority) || 3};
+  for (const k of ['problem', 'solution', 'title', 'target_customer', 'preferred_technology', 'deployment_environment', 'business_objective']) if (f[k]) body[k] = f[k];
+  if (f.publishing_preference) body.publishing_preference = f.publishing_preference;
+  if (f.expected_features.trim()) body.expected_features = f.expected_features.split('\n').map(s => s.trim()).filter(Boolean);
+  try { const p = await post('/projects', body); ev.target.reset(); document.getElementById('formErr').textContent = ''; selected = p.id; tick(); }
+  catch (e) { document.getElementById('formErr').textContent = e.message; }
+});
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>

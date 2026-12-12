@@ -1,0 +1,15 @@
+[06:13:46] server started with the demo fault switch ON (classify_urgency_inverted); no paid service involved
+[06:13:46] idea submitted: prj_f6c9a8539a
+[06:15:02] pipeline finished in 76s with status AWAITING_NEXT_STAGE
+[06:15:02] PASS  project reached AWAITING_NEXT_STAGE (everything built has succeeded)
+[06:15:02] PASS  design, generation, build/test, self-repair, documentation all SUCCEEDED
+[06:15:02] PASS  test report: passed, strongest proven status 'Tested locally' (41 tests)
+[06:15:02] PASS  the injected bug was caught by the tests and repaired in 1 round: restored from clean template: leadflow/classify.py
+[06:15:02] PASS  tests ran in the sandbox (job object limits, scrubbed env); network NOT restricted is recorded
+[06:15:02] PASS  unmet criterion AC5 (WhatsApp webhook) is reported blocked, not hidden
+[06:15:02] PASS  package downloaded through the API and unzipped (30 entries)
+[06:15:26] PASS  INDEPENDENT check: the unzipped package's own tests pass with a plain interpreter: Ran 41 tests in 21.600s
+[06:15:40] PASS  INDEPENDENT check: demo.py runs; the emergency enquiry is urgency=high (the bug is really gone)
+[06:15:40] PASS  example response is real output; nothing is ever sent
+[06:15:40] PASS  README states proven status and unbuilt integrations; architecture diagram present
+[06:15:40] PHASE 2 ACCEPTANCE PASSED

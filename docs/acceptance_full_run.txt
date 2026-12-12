@@ -1,0 +1,26 @@
+[05:53:58] server started. GitHub: local bare remote only. Instagram: MOCK Graph API. No paid service, no real account.
+[05:53:58] idea submitted: prj_d4a6e4317b
+[05:54:56] PASS  pipeline stopped at the release gate and asked the owner: Publish 'dental-clinic-lead-enquiry-automation-fictional' as a public repository via local...
+[05:54:56] PASS  nothing was pushed while waiting for approval
+[05:54:56] owner approved the release
+[05:55:33] PASS  pipeline finished every built stage (status AWAITING_NEXT_STAGE)
+[05:56:13] PASS  release pushed after approval and verified: remote head 24de42eb97 == local commit (a LOCAL remote, not GitHub)
+[05:56:13] PASS  demo captured from real output, labelled a local demo, tied to the package hash
+[05:56:13] PASS  reel passed QC: 1080x1920 29.99 fps 40.24s mean -20.8 dB
+[05:56:13] PASS  voice is labelled a stock fallback; the owner's voice is not configured and not used
+[05:56:13] PASS  reel is in the content queue as READY_TO_PUBLISH
+[05:56:13] PASS  scheduling before owner approval is refused (409)
+[05:56:13] PASS  approved reel published through the adapter (MOCK Graph API): https://instagram.example/reel/media1/
+[05:56:13] PASS  container created as REELS with the AI-generated disclosure
+[05:56:13] PASS  running the scheduler again does not post twice
+[05:56:13] PASS  metrics: observed {views: 120.0}, unavailable metrics stay null (not zero)
+[05:56:13] PASS  enquiry traced: lead -> campaign -> reel -> project -> repo
+[05:56:13] PASS  AI assist produced a draft reply that is never sent
+[05:56:13] PASS  proposal draft built from real scope; price and dates are not set by the system
+[05:56:13] PASS  a deal cannot be WON before the owner prices and approves a proposal (409)
+[05:56:13] PASS  revenue ledger: booked 30000, collected 12000, outstanding 18000, net cash 11300; pipeline is separate (0)
+[05:56:13] PASS  analytics from real data: build success 1.0, 1 completed project, cost 0.0 USD
+[05:56:13] PASS  analytics: business and content figures observed; suggestions are proposals only
+[05:56:13] PASS  health: database integrity ok, no dead-lettered jobs, flags: none
+[05:56:13] PASS  online backup taken while running and verified (167936 bytes)
+[05:56:14] PHASES 3 TO 7 END-TO-END ACCEPTANCE PASSED

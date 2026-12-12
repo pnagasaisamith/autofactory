@@ -1,0 +1,7 @@
+{
+  "message_id": "demo-0001",
+  "channel": "web",
+  "name": "Asha Test",
+  "contact": "asha.test@example.com",
+  "message": "Hi, I would like to book a check-up next week. Do you have any slots available?"
+}
