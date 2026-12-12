@@ -1,3 +1,5 @@
+<img src="assets/banner.png" width="100%" alt="autofactory" />
+
 # Automation Factory (autofactory)
 
 A durable pipeline that turns an idea into a tested, documented automation package, then a demo, a vertical reel, a release, a content queue, and a lead/revenue ledger, with a control-centre UI. Read `docs/STATUS.md` first: it says exactly what is proven, what runs only against mocks, and what needs your credentials. Design is in `docs/ARCHITECTURE.md`.
